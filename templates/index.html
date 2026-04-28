@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AgroStat · NGNINTEDEM NGUIMTSOP Roèl Parfait · 24H2418</title>
+<meta name="description" content="Application de collecte et d'analyse descriptive des données agricoles — INF 232 EC2"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..500,0..1&display=swap" rel="stylesheet"/>
+
+<style>
+/* ═══════════════════════════════════════════════════════
+   TOKENS — Verdant Archive Design System
+   ══════════════════════════════════════════════════════ */
+:root {
+  /* Primary — Deep Emerald */
+  --col-primary:        #004532;
+  --col-on-primary:     #ffffff;
+  --col-primary-cont:   #065f46;
+  --col-primary-fixed:  #a6f2d1;
+  --col-primary-dim:    #8bd6b6;
+  /* Secondary — Leaf Green */
+  --col-secondary:      #006c49;
+  --col-on-secondary:   #ffffff;
+  --col-sec-cont:       #6cf8bb;
+  --col-on-sec-cont:    #00714d;
+  --col-sec-dim:        #4edea3;
+  /* Tertiary — Earthy Brown */
+  --col-tertiary:       #692800;
+  --col-on-tertiary:    #ffffff;
+  --col-ter-fixed:      #ffdbcb;
+  --col-on-ter-fixed:   #341000;
+  /* Surfaces */
+  --col-bg:             #f8f9fa;
+  --col-surf:           #f8f9fa;
+  --col-surf-lo:        #f3f4f5;
+  --col-surf-card:      #ffffff;
+  --col-surf-hi:        #e7e8e9;
+  --col-surf-highest:   #e1e3e4;
+  /* Text */
+  --col-on-surf:        #191c1d;
+  --col-on-surf-var:    #3f4944;
+  --col-outline:        #6f7973;
+  --col-outline-var:    #bec9c2;
+  /* Error */
+  --col-error:          #ba1a1a;
+  --col-err-cont:       #ffdad6;
+  --col-on-err-cont:    #93000a;
+  /* Shadows */
+  --shd-card:  0px 16px 40px rgba(25,28,29,0.05);
+  --shd-float: 0px 24px 48px rgba(25,28,29,0.08);
+  --shd-side:  20px 0px 40px rgba(0,69,50,0.05);
+  /* Radius — organic rounding */
+  --r-sm:  10px;
+  --r-md:  16px;
+  --r-lg:  24px;
+  --r-xl:  32px;
+  --r-pill: 9999px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--col-bg);
+  color: var(--col-on-surf);
+  min-height: 100vh;
+  display: flex;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Material icons */
+.ico {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  user-select: none;
+}
+.ico-fill { font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+
+/* ═══════════════════════════════════════════════════════
+   SIDEBAR
+   ══════════════════════════════════════════════════════ */
+.sidebar {
+  width: 256px;
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #ecfdf5;
+  box-shadow: var(--shd-side);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 200;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+  padding: 28px 24px 20px;
+}
+.sidebar-brand-name {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--col-primary);
+  letter-spacing: -0.4px;
+}
+.sidebar-brand-sub {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--col-secondary);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .65;
+  margin-top: 3px;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--col-outline);
+  padding: 14px 24px 6px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 4px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-y: auto;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border-radius: var(--r-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--col-on-surf-var);
+  cursor: pointer;
+  transition: background .15s, color .15s, transform .1s;
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+.nav-btn:hover { background: rgba(0,69,50,.07); }
+.nav-btn.active {
+  background: var(--col-primary);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,69,50,.22);
+}
+.nav-btn.active .ico { color: rgba(255,255,255,.85); }
+
+.nav-btn .ico { font-size: 19px; flex-shrink: 0; }
+
+.sidebar-footer {
+  padding: 16px 14px 20px;
+  border-top: 1px solid rgba(0,69,50,.08);
+}
+.student-pill {
+  background: var(--col-surf-lo);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.student-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--col-primary-fixed);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800; font-size: 12px;
+  color: var(--col-primary);
+  flex-shrink: 0;
+}
+.student-name {
+  font-size: 11px; font-weight: 700;
+  color: var(--col-on-surf);
+  line-height: 1.35;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.student-mat {
+  font-size: 10px; color: var(--col-on-surf-var);
+  margin-top: 1px;
+}
+.student-mat strong { color: var(--col-secondary); }
+
+/* ═══════════════════════════════════════════════════════
+   MAIN CONTENT
+   ══════════════════════════════════════════════════════ */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Top Bar ── */
+.topbar {
+  padding: 24px 36px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(248,249,250,.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(190,201,194,.18);
+}
+.topbar-left h2 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--col-primary);
+  letter-spacing: -.4px;
+}
+.topbar-left p {
+  font-size: 12.5px;
+  color: var(--col-on-surf-var);
+  margin-top: 2px;
+  font-weight: 500;
+}
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+
+.db-pill {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(0,108,73,.07);
+  font-size: 11.5px; font-weight: 700;
+  color: var(--col-secondary);
+  letter-spacing: .04em;
+}
+.db-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--col-secondary);
+  animation: pulse-dot 2s ease infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+.menu-btn {
+  display: none;
+  align-items: center; justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: var(--r-sm);
+  border: none; background: var(--col-surf-lo);
+  cursor: pointer;
+  color: var(--col-on-surf-var);
+  font-size: 20px;
+}
+
+/* ── Content area ── */
+.content {
+  flex: 1;
+  padding: 28px 36px 40px;
+  overflow-y: auto;
+}
+
+/* ── Panels ── */
+.panel { display: none; animation: fade-in .25s ease; }
+.panel.active { display: block; }
+@keyframes fade-in { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+/* ═══════════════════════════════════════════════════════
+   FLASH MESSAGE
+   ══════════════════════════════════════════════════════ */
+.flash {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; border-radius: var(--r-md);
+  font-size: 14px; font-weight: 500;
+  margin-bottom: 24px;
+}
+.flash-ok  { background: rgba(108,248,187,.16); color: var(--col-on-sec-cont); border: 1px solid rgba(0,108,73,.15); }
+.flash-err { background: rgba(186,26,26,.07);   color: var(--col-on-err-cont);  border: 1px solid rgba(186,26,26,.15); }
+
+/* ═══════════════════════════════════════════════════════
+   LAYOUT HELPERS
+   ══════════════════════════════════════════════════════ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.gap-below { margin-bottom: 18px; }
+.gap-below-lg { margin-bottom: 24px; }
+
+/* ═══════════════════════════════════════════════════════
+   CARDS
+   Verdant rule: no hard borders — tonal layering only
+   ══════════════════════════════════════════════════════ */
+/* Wrapper gives the soft "tray" background */
+.card-tray {
+  background: var(--col-surf-lo);
+  border-radius: calc(var(--r-lg) + 4px);
+  padding: 3px;
+}
+/* The white card sits on top */
+.card {
+  background: var(--col-surf-card);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shd-card);
+}
+/* Simple card without tray (slightly tinted) */
+.card-flat {
+  background: var(--col-surf-card);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--shd-card);
+}
+
+/* Card header */
+.ch { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ch-icon {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.chi-green  { background: var(--col-primary-fixed); color: var(--col-primary); }
+.chi-mint   { background: var(--col-sec-cont);      color: var(--col-on-sec-cont); }
+.chi-earth  { background: var(--col-ter-fixed);      color: var(--col-tertiary); }
+.chi-grey   { background: var(--col-surf-hi);        color: var(--col-on-surf-var); }
+
+.ch h3 {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700; font-size: 15.5px;
+  color: var(--col-on-surf); letter-spacing: -.1px;
+}
+.ch-desc { font-size: 12px; color: var(--col-on-surf-var); margin-bottom: 18px; margin-left: 42px; }
+.ch-row { display: flex; align-items: flex-start; justify-content: space-between; gap:12px; margin-bottom: 4px; }
+
+/* ═══════════════════════════════════════════════════════
+   KPI CARDS
+   ══════════════════════════════════════════════════════ */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 14px; margin-bottom: 22px; }
+
+.kpi {
+  background: var(--col-surf-card);
+  border-radius: var(--r-lg);
+  padding: 20px 18px 16px;
+  box-shadow: var(--shd-card);
+  position: relative;
+  overflow: hidden;
+  animation: kpi-in .35s ease both;
+}
+.kpi::after {
+  content: '';
+  position: absolute; bottom:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--col-secondary), transparent);
+}
+
+@keyframes kpi-in { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+.kpi-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+}
+.kpi-val {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800; font-size: 28px; line-height: 1;
+  color: var(--col-primary); letter-spacing: -.5px;
+}
+.kpi-lbl {
+  font-size: 11px; font-weight: 600;
+  color: var(--col-on-surf-var);
+  margin-top: 4px; text-transform: uppercase; letter-spacing: .05em;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BAR CHARTS
+   ══════════════════════════════════════════════════════ */
+.barchart { display: flex; flex-direction: column; gap: 11px; }
+.bar-row { display: grid; grid-template-columns: 100px 1fr 52px; align-items: center; gap: 10px; }
+.bar-name { font-size: 12.5px; font-weight: 500; color: var(--col-on-surf-var); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { background: var(--col-surf-lo); border-radius: var(--r-pill); height: 10px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg,var(--col-primary),var(--col-secondary)); transition: width .9s cubic-bezier(.4,0,.2,1); }
+.bar-fill-earth { background: linear-gradient(90deg,var(--col-tertiary),#d97706); }
+.bar-val { font-size: 12px; font-weight: 700; color: var(--col-secondary); text-align: right; }
+
+/* ═══════════════════════════════════════════════════════
+   CHIPS
+   ══════════════════════════════════════════════════════ */
+.chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 600;
+}
+.chip-green { background: var(--col-primary-fixed); color: var(--col-primary); }
+.chip-mint  { background: var(--col-sec-cont);      color: var(--col-on-sec-cont); }
+.chip-earth { background: var(--col-ter-fixed);     color: var(--col-tertiary); }
+.chip-grey  { background: var(--col-surf-hi);       color: var(--col-on-surf-var); }
+.chip-red   { background: var(--col-err-cont);      color: var(--col-on-err-cont); }
+
+/* ═══════════════════════════════════════════════════════
+   FORM — Verdant editorial bento layout
+   ══════════════════════════════════════════════════════ */
+.form-bento { display: grid; grid-template-columns: 310px 1fr; gap: 18px; }
+.form-col { display: flex; flex-direction: column; gap: 16px; }
+
+/* Field groups */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 11px; font-weight: 700;
+  color: var(--col-on-surf-var);
+  text-transform: uppercase; letter-spacing: .06em;
+  margin-left: 2px;
+}
+
+select, input[type="number"] {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px; color: var(--col-on-surf);
+  background: var(--col-surf-lo);
+  border: none; border-radius: var(--r-sm);
+  padding: 11px 14px;
+  outline: none;
+  transition: background .18s, box-shadow .18s;
+  width: 100%;
+  -webkit-appearance: none; appearance: none;
+}
+select:focus, input[type="number"]:focus {
+  background: var(--col-surf-card);
+  box-shadow: 0 0 0 2px rgba(0,69,50,.2);
+}
+
+/* Metric inputs (underline style like original) */
+.metric-card {
+  background: var(--col-surf-lo);
+  border-radius: var(--r-md);
+  padding: 16px 18px 14px;
+}
+.metric-head { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+.metric-head .ico { font-size: 17px; }
+.metric-head span { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.metric-body { display: flex; align-items: baseline; gap: 8px; }
+.metric-body input {
+  flex: 1; background: transparent;
+  border: none; border-bottom: 1.5px solid var(--col-outline-var);
+  border-radius: 0; padding: 4px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--col-on-surf);
+  transition: border-color .18s;
+}
+.metric-body input:focus { box-shadow: none; border-color: var(--col-primary); background: transparent; }
+.metric-unit { font-size: 13px; font-weight: 600; color: var(--col-on-surf-var); white-space: nowrap; }
+
+/* Sanitary radio */
+.radio-row { display: flex; gap: 10px; }
+.radio-opt { flex: 1; position: relative; }
+.radio-opt input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+.radio-face {
+  display: block; text-align: center;
+  padding: 10px 8px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--col-outline-var);
+  font-size: 13px; font-weight: 600;
+  color: var(--col-on-surf-var);
+  cursor: pointer; transition: all .18s;
+  user-select: none;
+}
+.radio-opt input:checked ~ .radio-face.healthy { border-color: var(--col-secondary); background: rgba(108,248,187,.14); color: var(--col-on-sec-cont); }
+.radio-opt input:checked ~ .radio-face.sick    { border-color: var(--col-error);     background: rgba(186,26,26,.07);    color: var(--col-on-err-cont); }
+
+/* Yield hero */
+.yield-hero {
+  background: var(--col-primary);
+  border-radius: var(--r-lg);
+  padding: 24px 26px;
+  color: #fff;
+  position: relative; overflow: hidden;
+  margin-bottom: 18px;
+}
+.yield-hero::before { content:''; position:absolute; top:-40px; right:-40px; width:140px; height:140px; background:rgba(255,255,255,.07); border-radius:50%; }
+.yield-hero::after  { content:''; position:absolute; bottom:-20px; left:-20px; width:80px;  height:80px;  background:rgba(255,255,255,.04); border-radius:50%; }
+.yield-lbl { display:flex; align-items:center; gap:7px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; opacity:.65; margin-bottom:14px; position:relative;z-index:1; }
+.yield-row { display:flex; align-items:baseline; gap:12px; position:relative;z-index:1; }
+.yield-row input {
+  flex:1; background: rgba(255,255,255,.12); border:none; border-radius:var(--r-md);
+  color:#fff; font-family:'Manrope',sans-serif; font-size:32px; font-weight:800;
+  padding:12px 16px;
+  transition: box-shadow .18s;
+}
+.yield-row input::placeholder { color:rgba(255,255,255,.3); }
+.yield-row input:focus { outline:none; box-shadow:0 0 0 3px rgba(255,255,255,.2); background:rgba(255,255,255,.15); }
+.yield-unit { font-size:17px; font-weight:700; opacity:.65; white-space:nowrap; }
+.yield-hint { font-size:10px; opacity:.45; font-style:italic; margin-top:10px; position:relative;z-index:1; }
+
+/* Submit button */
+.btn-submit {
+  display:inline-flex; align-items:center; gap:10px;
+  background: var(--col-secondary); color: var(--col-on-secondary);
+  font-family:'Manrope',sans-serif; font-weight:800; font-size:15px;
+  padding:14px 32px; border-radius:var(--r-pill); border:none; cursor:pointer;
+  box-shadow:0 6px 20px rgba(0,108,73,.28);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-submit:hover { transform:scale(1.025); box-shadow:0 8px 28px rgba(0,108,73,.38); }
+.btn-submit:active{ transform:scale(.97); }
+.btn-submit .ico { font-size:18px; transition:transform .2s; }
+.btn-submit:hover .ico { transform:translateX(4px); }
+
+/* Decorative agri banner */
+.agri-banner {
+  height:168px; border-radius:var(--r-lg); overflow:hidden;
+  background:linear-gradient(135deg,#004532 0%,#065f46 60%,#006c49 100%);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:8px; position:relative;
+}
+.agri-banner::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 24px,rgba(255,255,255,.02) 24px,rgba(255,255,255,.02) 48px);
+}
+.agri-banner .ico { font-size:44px; color:rgba(166,242,209,.55); position:relative;z-index:1; }
+.agri-banner p { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.14em; color:rgba(166,242,209,.55); position:relative;z-index:1; }
+
+/* ═══════════════════════════════════════════════════════
+   STATS TABLE
+   ══════════════════════════════════════════════════════ */
+.stab { width:100%; border-collapse:collapse; font-size:13px; }
+.stab thead tr { background:var(--col-surf-lo); }
+.stab th { padding:10px 13px; text-align:left; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--col-on-surf-var); white-space:nowrap; }
+.stab th:first-child { border-radius:var(--r-sm) 0 0 var(--r-sm); }
+.stab th:last-child  { border-radius:0 var(--r-sm) var(--r-sm) 0; }
+.stab td { padding:11px 13px; color:var(--col-on-surf-var); border-bottom:1px solid rgba(190,201,194,.14); }
+.stab td:first-child { font-weight:600; color:var(--col-on-surf); }
+.stab tr:last-child td { border-bottom:none; }
+.stab td.acc { color:var(--col-primary); font-weight:700; }
+
+/* ═══════════════════════════════════════════════════════
+   DATA TABLE (scrollable)
+   ══════════════════════════════════════════════════════ */
+.dtab-wrap { overflow-x:auto; }
+.dtab { width:100%; border-collapse:collapse; font-size:12.5px; min-width:780px; }
+.dtab thead tr { background:var(--col-surf-lo); }
+.dtab th { padding:10px 12px; text-align:left; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--col-on-surf-var); white-space:nowrap; }
+.dtab th:first-child { border-radius:var(--r-sm) 0 0 var(--r-sm); }
+.dtab th:last-child  { border-radius:0 var(--r-sm) var(--r-sm) 0; }
+.dtab td { padding:10px 12px; border-bottom:1px solid rgba(190,201,194,.12); color:var(--col-on-surf-var); }
+.dtab tr:last-child td { border-bottom:none; }
+.dtab tr:hover td { background:rgba(0,69,50,.02); }
+
+/* ═══════════════════════════════════════════════════════
+   CORRELATION BARS
+   ══════════════════════════════════════════════════════ */
+.corr-row {
+  display:flex; align-items:center; gap:14px;
+  padding:13px 0; border-bottom:1px solid rgba(190,201,194,.13);
+}
+.corr-row:last-child { border-bottom:none; }
+.corr-info { flex:2; min-width:0; }
+.corr-name { font-size:13px; font-weight:600; color:var(--col-on-surf); margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.corr-desc { font-size:11px; color:var(--col-on-surf-var); }
+.corr-track { flex:2.5; background:var(--col-surf-lo); border-radius:var(--r-pill); height:10px; overflow:hidden; }
+.corr-fill  { height:100%; border-radius:var(--r-pill); transition:width .9s cubic-bezier(.4,0,.2,1); }
+.corr-val   { width:48px; font-size:13px; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+.corr-badge { flex-shrink:0; }
+
+/* Info box */
+.info-box {
+  background:var(--col-surf-lo); border-radius:var(--r-md);
+  padding:13px 16px; font-size:13px; color:var(--col-on-surf-var);
+  margin-bottom:20px; line-height:1.6;
+}
+
+/* ═══════════════════════════════════════════════════════
+   LOADING & EMPTY STATES
+   ══════════════════════════════════════════════════════ */
+.loading { display:flex; align-items:center; justify-content:center; gap:10px; padding:44px 20px; color:var(--col-on-surf-var); font-size:13.5px; }
+.spin { width:18px; height:18px; border:2px solid var(--col-surf-hi); border-top-color:var(--col-secondary); border-radius:50%; animation:spin .75s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.empty { text-align:center; padding:48px 20px; color:var(--col-on-surf-var); }
+.empty .ico { font-size:38px; display:block; margin-bottom:10px; color:var(--col-outline); }
+.empty p { font-size:14px; }
+
+/* Refresh button */
+.btn-refresh {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:6px 14px; border-radius:var(--r-sm);
+  border:none; background:var(--col-surf-lo);
+  font-size:12px; font-weight:500; color:var(--col-on-surf-var);
+  cursor:pointer; font-family:'Inter',sans-serif; transition:all .16s;
+  white-space:nowrap; flex-shrink:0;
+}
+.btn-refresh .ico { font-size:15px; }
+.btn-refresh:hover { background:var(--col-surf-hi); color:var(--col-primary); }
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════ */
+.footer {
+  padding:16px 36px;
+  border-top:1px solid rgba(190,201,194,.14);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:10px;
+  font-size:11px; color:var(--col-on-surf-var);
+}
+.footer-status { display:flex; align-items:center; gap:16px; }
+.status-dot { width:7px;height:7px;border-radius:50%;background:var(--col-secondary);display:inline-block;animation:pulse-dot 2s infinite; }
+
+/* ═══════════════════════════════════════════════════════
+   FAB
+   ══════════════════════════════════════════════════════ */
+.fab {
+  position:fixed; bottom:26px; right:26px;
+  width:54px; height:54px; border-radius:var(--r-md);
+  background:var(--col-tertiary); color:var(--col-on-tertiary);
+  border:none; cursor:pointer; z-index:300;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shd-float);
+  transition:transform .18s, box-shadow .18s;
+}
+.fab:hover { transform:scale(1.08); box-shadow:0 12px 32px rgba(105,40,0,.3); }
+.fab:active{ transform:scale(.94); }
+.fab .ico { font-size:24px; }
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .sidebar { position:fixed; left:0;top:0;bottom:0; transform:translateX(-100%); }
+  .sidebar.open { transform:translateX(0); }
+  .main { margin-left:0; }
+  .menu-btn { display:flex; }
+  .form-bento { grid-template-columns:1fr; }
+  .grid-2 { grid-template-columns:1fr; }
+  .content { padding:20px; }
+  .topbar { padding:16px 20px; }
+  .footer { padding:14px 20px; }
+}
+@media(max-width:600px){
+  .kpi-grid { grid-template-columns:1fr 1fr; }
+  .grid-3 { grid-template-columns:1fr 1fr; }
+}
+
+/* Overlay for mobile sidebar */
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:150; }
+.overlay.show { display:block; }
+</style>
+</head>
+
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-name">AgroStat</div>
+    <div class="sidebar-brand-sub">INF 232 · Analyse de données</div>
+  </div>
+
+  <nav class="sidebar-nav" role="navigation" aria-label="Navigation principale">
+    <div class="sidebar-section-label">Tableau de bord</div>
+    <button class="nav-btn active" onclick="goTo('dashboard')" id="nav-dashboard">
+      <span class="ico">grid_view</span> Vue d'ensemble
+    </button>
+
+    <div class="sidebar-section-label">Données</div>
+    <button class="nav-btn" onclick="goTo('saisie')" id="nav-saisie">
+      <span class="ico">edit_note</span> Saisie de récolte
+    </button>
+    <button class="nav-btn" onclick="goTo('donnees')" id="nav-donnees">
+      <span class="ico">table_rows</span> Données brutes
+    </button>
+
+    <div class="sidebar-section-label">Analyse</div>
+    <button class="nav-btn" onclick="goTo('stats')" id="nav-stats">
+      <span class="ico">insert_chart</span> Statistiques descr.
+    </button>
+    <button class="nav-btn" onclick="goTo('correlation')" id="nav-correlation">
+      <span class="ico">hub</span> Corrélations
+    </button>
+    <button class="nav-btn" onclick="goTo('cultures')" id="nav-cultures">
+      <span class="ico">grass</span> Par culture
+    </button>
+    <button class="nav-btn" onclick="goTo('regions')" id="nav-regions">
+      <span class="ico">map</span> Par région
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="student-pill">
+      <div class="student-avatar">NR</div>
+      <div>
+        <div class="student-name">NGNINTEDEM NGUIMTSOP<br>Roèl Parfait</div>
+        <div class="student-mat">Matricule : <strong>24H2418</strong></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Mobile overlay -->
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+        <span class="ico">menu</span>
+      </button>
+      <div class="topbar-left">
+        <h2 id="page-title">Tableau de bord</h2>
+        <p id="page-sub">Collecte &amp; Analyse Descriptive · INF 232 EC2 🌱</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="db-pill"><div class="db-dot"></div>MongoDB Atlas</div>
+    </div>
+  </header>
+
+  <!-- Content panels -->
+  <div class="content">
+
+    <!-- Flash (Flask Jinja2) -->
+    {% if message %}
+    <div class="flash {% if '✅' in message %}flash-ok{% else %}flash-err{% endif %}" role="alert">
+      <span class="ico ico-fill">{% if '✅' in message %}check_circle{% else %}error{% endif %}</span>
+      {{ message }}
+    </div>
+    {% endif %}
+
+    <!-- ╔══════════════════════════════════════════╗
+         ║  PANEL 1 · DASHBOARD                    ║
+         ╚══════════════════════════════════════════╝ -->
+    <div class="panel active" id="panel-dashboard">
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi" style="animation-delay:.04s">
+          <div class="kpi-icon chi-green"><span class="ico">folder_open</span></div>
+          <div class="kpi-val" id="k-total">—</div>
+          <div class="kpi-lbl">Enregistrements</div>
+        </div>
+        <div class="kpi" style="animation-delay:.08s">
+          <div class="kpi-icon chi-mint"><span class="ico">grass</span></div>
+          <div class="kpi-val" id="k-cultures">—</div>
+          <div class="kpi-lbl">Types de cultures</div>
+        </div>
+        <div class="kpi" style="animation-delay:.12s">
+          <div class="kpi-icon chi-green"><span class="ico">map</span></div>
+          <div class="kpi-val" id="k-regions">—</div>
+          <div class="kpi-lbl">Régions</div>
+        </div>
+        <div class="kpi" style="animation-delay:.16s">
+          <div class="kpi-icon chi-mint"><span class="ico">balance</span></div>
+          <div class="kpi-val" id="k-rend">—</div>
+          <div class="kpi-lbl">Rendement moyen (t)</div>
+        </div>
+        <div class="kpi" style="animation-delay:.2s">
+          <div class="kpi-icon chi-earth"><span class="ico">water_drop</span></div>
+          <div class="kpi-val" id="k-pluie">—</div>
+          <div class="kpi-lbl">Pluviométrie moy. (mm)</div>
+        </div>
+      </div>
+
+      <!-- Charts row -->
+      <div class="grid-2 gap-below">
+        <div class="card-tray">
+          <div class="card">
+            <div class="ch"><div class="ch-icon chi-green"><span class="ico">grass</span></div><h3>Top cultures</h3></div>
+            <p class="ch-desc">Rendement moyen par type de culture</p>
+            <div class="barchart" id="d-cult"><div class="loading"><div class="spin"></div></div></div>
+          </div>
+        </div>
+        <div class="card-tray">
+          <div class="card">
+            <div class="ch"><div class="ch-icon chi-green"><span class="ico">map</span></div><h3>Top régions</h3></div>
+            <p class="ch-desc">Rendement moyen par région géographique</p>
+            <div class="barchart" id="d-reg"><div class="loading"><div class="spin"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distribution + chips row -->
+      <div class="grid-2 gap-below">
+        <div class="card-flat">
+          <div class="ch"><div class="ch-icon chi-earth"><span class="ico">bar_chart</span></div><h3>Distribution des rendements</h3></div>
+          <p class="ch-desc">Parcelles par tranche de production (t)</p>
+          <div class="barchart" id="d-dist"><div class="loading"><div class="spin"></div></div></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card-flat" style="flex:1">
+            <div class="ch"><div class="ch-icon chi-earth"><span class="ico">coronavirus</span></div><h3>Maladies</h3></div>
+            <p class="ch-desc">Répartition par type</p>
+            <div class="chip-grid" id="d-malad"><div class="loading"><div class="spin"></div></div></div>
+          </div>
+          <div class="card-flat" style="flex:1">
+            <div class="ch"><div class="ch-icon chi-earth"><span class="ico">landscape</span></div><h3>Sols</h3></div>
+            <p class="ch-desc">Types de sol des parcelles</p>
+            <div class="chip-grid" id="d-sols"><div class="loading"><div class="spin"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════╗
+         ║  PANEL 2 · SAISIE                       ║
+         ╚══════════════════════════════════════════╝ -->
+    <div class="panel" id="panel-saisie">
+      <form id="saisie-form" action="/submit" method="POST">
+      <div class="form-bento">
+
+        <!-- Colonne gauche — Localisation -->
+        <div class="form-col">
+          <div class="card-flat">
+            <div class="ch" style="margin-bottom:18px">
+              <div class="ch-icon chi-green"><span class="ico">location_on</span></div>
+              <h3>Localisation &amp; Culture</h3>
+            </div>
+            <div class="field">
+              <label>Région</label>
+              <select name="region" required>
+                <option value="">Sélectionner...</option>
+                <option>Adamaoua</option><option>Centre</option>
+                <option>Est</option><option>Extrême-Nord</option>
+                <option>Littoral</option><option>Nord</option>
+                <option>Nord-Ouest</option><option>Ouest</option>
+                <option>Sud</option><option>Sud-Ouest</option>
+              </select>
+            </div>
+            <div class="field" style="margin-top:12px">
+              <label>Type de culture</label>
+              <select name="culture" required>
+                <option value="">Sélectionner...</option>
+                <option>Arachide</option><option>Cacao</option>
+                <option>Café</option><option>Coton</option>
+                <option>Igname</option><option>Maïs</option>
+                <option>Manioc</option><option>Mil</option>
+                <option>Plantain</option><option>Riz</option>
+                <option>Sorgho</option>
+              </select>
+            </div>
+            <div class="field" style="margin-top:12px">
+              <label>Type de sol</label>
+              <select name="sol">
+                <option value="">Sélectionner...</option>
+                <option>Argileux</option><option>Fertile</option>
+                <option>Latéritique</option><option>Limoneux</option>
+                <option>Sableux</option><option>Volcanique</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Bannière déco -->
+          <div class="agri-banner">
+            <span class="ico" style="font-size:48px;color:rgba(166,242,209,.5)">eco</span>
+            <p>Optimisation des Sols · 2025</p>
+          </div>
+        </div>
+
+        <!-- Colonne droite — Conditions + Récolte -->
+        <div class="form-col">
+          <!-- Métriques -->
+          <div class="card-tray">
+            <div class="card">
+              <div class="ch" style="margin-bottom:6px">
+                <div class="ch-icon chi-mint"><span class="ico">thermostat</span></div>
+                <h3>Conditions &amp; Entretien</h3>
+                <span style="margin-left:auto;font-size:10px;background:var(--col-ter-fixed);color:var(--col-tertiary);padding:4px 11px;border-radius:var(--r-pill);font-weight:700;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap">Cycle Actif</span>
+              </div>
+              <p class="ch-desc" style="margin-bottom:16px">Variables mesurées sur la parcelle</p>
+              <div class="grid-2">
+                <div class="metric-card">
+                  <div class="metric-head" style="color:var(--col-primary)">
+                    <span class="ico">straighten</span>
+                    <span>Superficie</span>
+                  </div>
+                  <div class="metric-body">
+                    <input type="number" name="superficie" placeholder="0.00" step="0.1" min="0.1" required>
+                    <span class="metric-unit">ha</span>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-head" style="color:var(--col-secondary)">
+                    <span class="ico">water_drop</span>
+                    <span>Pluviométrie</span>
+                  </div>
+                  <div class="metric-body">
+                    <input type="number" name="pluviometrie" placeholder="0" min="0">
+                    <span class="metric-unit">mm</span>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-head" style="color:var(--col-tertiary)">
+                    <span class="ico">science</span>
+                    <span>Fertilisants</span>
+                  </div>
+                  <div class="metric-body">
+                    <input type="number" name="engrais" placeholder="0" min="0">
+                    <span class="metric-unit">kg</span>
+                  </div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-head" style="color:var(--col-primary)">
+                    <span class="ico">device_thermostat</span>
+                    <span>T° Moyenne</span>
+                  </div>
+                  <div class="metric-body">
+                    <input type="number" name="temperature" placeholder="0.0" step="0.1">
+                    <span class="metric-unit">°C</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Indicateur sanitaire -->
+          <div class="card-flat">
+            <label style="display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--col-on-surf-var);margin-bottom:10px">Indicateur sanitaire</label>
+            <div class="radio-row">
+              <label class="radio-opt">
+                <input type="radio" name="maladie" value="Aucune" checked>
+                <span class="radio-face healthy">✓ Aucune maladie</span>
+              </label>
+              <label class="radio-opt">
+                <input type="radio" name="maladie" value="Maladie présente">
+                <span class="radio-face sick">⚠ Maladie présente</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Rendement hero -->
+          <div class="yield-hero">
+            <div class="yield-lbl">
+              <span class="ico" style="font-size:16px;opacity:.65">equalizer</span>
+              Rendement Final Estimé
+            </div>
+            <div class="yield-row">
+              <input type="number" name="rendement" placeholder="0.0" step="0.01" min="0" required>
+              <span class="yield-unit">Tonnes</span>
+            </div>
+            <p class="yield-hint">* Basé sur les données d'entrée terrain certifiées</p>
+          </div>
+
+          <!-- CTA -->
+          <div style="display:flex;justify-content:flex-end">
+            <button type="submit" class="btn-submit">
+              Enregistrer la récolte
+              <span class="ico">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      </form>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════╗
+         ║  PANEL 3 · DONNÉES BRUTES               ║
+         ╚══════════════════════════════════════════╝ -->
+    <div class="panel" id="panel-donnees">
+      <div class="card-tray">
+        <div class="card">
+          <div class="ch-row">
+            <div>
+              <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-green"><span class="ico">table_rows</span></div><h3>Données Brutes — MongoDB Atlas</h3></div>
+              <p class="ch-desc" style="margin-bottom:0">Tous les enregistrements de la collection AgritechDB · recoltes</p>
+            </div>
+            <button class="btn-refresh" onclick="loadDonnees()"><span class="ico">refresh</span> Actualiser</button>
+          </div>
+          <div id="donnees-wrap" class="dtab-wrap" style="margin-top:16px">
+            <div class="loading"><div class="spin"></div> Chargement...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════╗
+         ║  PANEL 4 · STATS DESCRIPTIVES           ║
+         ╚══════════════════════════════════════════╝ -->
+    <div class="panel" id="panel-stats">
+      <div class="card-tray gap-below-lg">
+        <div class="card">
+          <div class="ch-row">
+            <div>
+              <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-mint"><span class="ico">insert_chart</span></div><h3>Statistiques Descriptives Globales</h3></div>
+              <p class="ch-desc" style="margin-bottom:0">Min · Max · Moyenne · Médiane · Écart-type pour chaque variable numérique</p>
+            </div>
+            <button class="btn-refresh" onclick="loadStats()"><span class="ico">refresh</span> Actualiser</button>
+          </div>
+          <div id="stats-wrap" style="margin-top:16px;overflow-x:auto">
+            <div class="loading"><div class="spin"></div> Calcul en cours...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distribution tranches -->
+      <div class="card-flat">
+        <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-earth"><span class="ico">bar_chart</span></div><h3>Distribution des Rendements</h3></div>
+        <p class="ch-desc">Répartition des parcelles par tranche de production</p>
+        <div class="barchart" id="stats-dist"><div class="loading"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════╗
+         ║  PANEL 5 · CORRÉLATIONS                 ║
+         ╚══════════════════════════════════════════╝ -->
+    <div class="panel" id="panel-correlation">
+      <div class="card-tray">
+        <div class="card">
+          <div class="ch-row">
+            <div>
+              <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-mint"><span class="ico">hub</span></div><h3>Corrélations — Coefficient de Pearson</h3></div>
+              <p class="ch-desc" style="margin-bottom:0">Relation linéaire entre les variables d'entrée et le rendement final</p>
+            </div>
+            <button class="btn-refresh" onclick="loadCorr()"><span class="ico">refresh</span> Actualiser</button>
+          </div>
+          <div class="info-box" style="margin-top:16px">
+            <strong>Lecture :</strong> Proche de <strong style="color:var(--col-secondary)">+1</strong> = corrélation positive forte · Proche de <strong style="color:var(--col-error)">−1</strong> = corrélation négative forte · Proche de <strong>0</strong> = pas de relation linéaire.
+          </div>
+          <div id="corr-wrap"><div class="loading"><div class="spin"></div> Calcul...</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════╗
+         ║  PANEL 6 · PAR CULTURE                  ║
+         ╚══════════════════════════════════════════╝ -->
+    <div class="panel" id="panel-cultures">
+      <div class="card-tray gap-below">
+        <div class="card">
+          <div class="ch-row">
+            <div>
+              <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-green"><span class="ico">grass</span></div><h3>Analyse par Culture</h3></div>
+              <p class="ch-desc" style="margin-bottom:0">Statistiques agrégées par type de culture</p>
+            </div>
+            <button class="btn-refresh" onclick="loadCultures()"><span class="ico">refresh</span> Actualiser</button>
+          </div>
+          <div id="cult-wrap" style="margin-top:16px;overflow-x:auto">
+            <div class="loading"><div class="spin"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-flat">
+        <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-green"><span class="ico">bar_chart</span></div><h3>Rendement moyen par culture</h3></div>
+        <p class="ch-desc">Classement par rendement moyen (tonnes)</p>
+        <div class="barchart" id="cult-chart"><div class="loading"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════════════════╗
+         ║  PANEL 7 · PAR RÉGION                   ║
+         ╚══════════════════════════════════════════╝ -->
+    <div class="panel" id="panel-regions">
+      <div class="card-tray gap-below">
+        <div class="card">
+          <div class="ch-row">
+            <div>
+              <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-green"><span class="ico">map</span></div><h3>Analyse par Région</h3></div>
+              <p class="ch-desc" style="margin-bottom:0">Statistiques agrégées par zone géographique</p>
+            </div>
+            <button class="btn-refresh" onclick="loadRegions()"><span class="ico">refresh</span> Actualiser</button>
+          </div>
+          <div id="reg-wrap" style="margin-top:16px;overflow-x:auto">
+            <div class="loading"><div class="spin"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-flat">
+        <div class="ch" style="margin-bottom:4px"><div class="ch-icon chi-green"><span class="ico">bar_chart</span></div><h3>Rendement moyen par région</h3></div>
+        <p class="ch-desc">Classement par rendement moyen (tonnes)</p>
+        <div class="barchart" id="reg-chart"><div class="loading"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-status">
+      <span><span class="status-dot"></span> &nbsp;<strong>Connecté · MongoDB Atlas</strong></span>
+      <span>AgritechDB · Collection recoltes</span>
+    </div>
+    <div><strong>NGNINTEDEM NGUIMTSOP Roèl Parfait</strong> · <span style="color:var(--col-secondary)">24H2418</span> · INF 232 EC2 © 2025</div>
+  </footer>
+</main>
+
+<!-- FAB — Nouvelle saisie rapide -->
+<button class="fab" onclick="goTo('saisie')" title="Nouvelle saisie">
+  <span class="ico">add</span>
+</button>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════════════ -->
+<script>
+/* ── Page titles ── */
+const PAGE_META = {
+  dashboard:   ['Tableau de bord',        'Collecte & Analyse Descriptive · INF 232 EC2 🌱'],
+  saisie:      ['Saisie de récolte',      'Enregistrer une nouvelle parcelle agricole'],
+  donnees:     ['Données brutes',         'Tous les enregistrements · MongoDB Atlas'],
+  stats:       ['Statistiques descriptives', 'Min · Max · Moyenne · Médiane · Écart-type'],
+  correlation: ['Corrélations',           'Coefficient de Pearson entre les variables'],
+  cultures:    ['Analyse par culture',    'Rendements agrégés par type de culture'],
+  regions:     ['Analyse par région',     'Rendements agrégés par zone géographique'],
+};
+
+const PANELS = Object.keys(PAGE_META);
+
+/* ── Navigation ── */
+function goTo(name) {
+  PANELS.forEach(p => {
+    document.getElementById('panel-'+p).classList.remove('active');
+    document.getElementById('nav-'+p).classList.remove('active');
+  });
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  const [title, sub] = PAGE_META[name];
+  document.getElementById('page-title').textContent = title;
+  document.getElementById('page-sub').textContent = sub;
+  closeSidebar();
+  // Lazy load
+  ({ donnees: loadDonnees, stats: loadStats, correlation: loadCorr, cultures: loadCultures, regions: loadRegions }[name] || (() => {}))();
+}
+
+/* ── Sidebar mobile ── */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+/* ── API ── */
+async function GET(url) {
+  try { const r = await fetch(url); return r.json(); }
+  catch(e) { return { success:false, error: e.message }; }
+}
+
+/* ── UI helpers ── */
+function renderBarChart(el, items, nameKey, valKey, earth=false) {
+  if (!el) return;
+  if (!items?.length) { el.innerHTML = empty('Aucune donnée disponible'); return; }
+  const max = Math.max(...items.map(i=>i[valKey]));
+  el.innerHTML = items.slice(0,8).map(it => `
+    <div class="bar-row">
+      <div class="bar-name" title="${it[nameKey]}">${it[nameKey]}</div>
+      <div class="bar-track"><div class="bar-fill ${earth?'bar-fill-earth':''}" style="width:${max>0?it[valKey]/max*100:0}%"></div></div>
+      <div class="bar-val" style="${earth?'color:var(--col-tertiary)':''}">${it[valKey]}</div>
+    </div>`).join('');
+}
+
+function renderChips(el, obj) {
+  if (!el || !obj || !Object.keys(obj).length) { if(el) el.innerHTML='<span style="font-size:13px;color:var(--col-outline)">Aucune donnée</span>'; return; }
+  const total = Object.values(obj).reduce((a,b)=>a+b,0);
+  const colors=['chip-green','chip-mint','chip-earth','chip-grey','chip-red'];
+  el.innerHTML = Object.entries(obj).map(([k,v],i)=>`
+    <span class="chip ${colors[i%colors.length]}">${k} · ${v} (${total?Math.round(v/total*100):0}%)</span>`).join('');
+}
+
+function loading(el) { if(el) el.innerHTML = `<div class="loading"><div class="spin"></div> Chargement...</div>`; }
+
+function empty(msg) { return `<div class="empty"><span class="ico">inbox</span><p>${msg}</p></div>`; }
+
+function chip(txt, cls='chip-green') { return `<span class="chip ${cls}" style="font-size:11px">${txt}</span>`; }
+
+/* ═══════════════════════════════════════════════════
+   DASHBOARD
+   ═══════════════════════════════════════════════════ */
+async function loadDashboard() {
+  const [st, cu, re, di] = await Promise.all([
+    GET('/api/analyse/stats'),
+    GET('/api/analyse/par-culture'),
+    GET('/api/analyse/par-region'),
+    GET('/api/analyse/distribution'),
+  ]);
+
+  if (st.success) {
+    document.getElementById('k-total').textContent  = st.count ?? '0';
+    document.getElementById('k-rend').textContent   = st.stats?.rendement_tonnes?.moyenne ?? '—';
+    document.getElementById('k-pluie').textContent  = st.stats?.pluviometrie_mm?.moyenne ?? '—';
+  }
+  if (cu.success) {
+    document.getElementById('k-cultures').textContent = cu.data.length;
+    renderBarChart(document.getElementById('d-cult'), cu.data, 'culture', 'rendement_moyen');
+  }
+  if (re.success) {
+    document.getElementById('k-regions').textContent = re.data.length;
+    renderBarChart(document.getElementById('d-reg'), re.data, 'region', 'rendement_moyen');
+  }
+  if (di.success) {
+    renderChips(document.getElementById('d-malad'), di.data.maladies);
+    renderChips(document.getElementById('d-sols'),  di.data.sols);
+    const tr = di.data.tranches_rendement;
+    const items = Object.entries(tr).map(([k,v])=>({k,v}));
+    renderBarChart(document.getElementById('d-dist'), items, 'k', 'v', true);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   DONNÉES BRUTES
+   ═══════════════════════════════════════════════════ */
+async function loadDonnees() {
+  loading(document.getElementById('donnees-wrap'));
+  const res = await GET('/api/data');
+  const el = document.getElementById('donnees-wrap');
+  if (!res.success) { el.innerHTML = empty('Erreur : ' + res.error); return; }
+  if (!res.data?.length) { el.innerHTML = empty('Aucune donnée. Allez dans <strong>Saisie de récolte</strong> pour commencer.'); return; }
+
+  el.innerHTML = `
+    <p style="font-size:12px;color:var(--col-on-surf-var);margin-bottom:12px">${res.count} enregistrement(s) au total</p>
+    <table class="dtab">
+      <thead><tr>
+        <th>#</th><th>Région</th><th>Culture</th><th>Sol</th>
+        <th>Superficie</th><th>Pluvio.</th><th>Engrais</th>
+        <th>T°</th><th>Maladie</th><th>Rendement</th>
+      </tr></thead>
+      <tbody>${res.data.map((d,i)=>`
+        <tr>
+          <td style="color:var(--col-outline)">${i+1}</td>
+          <td>${chip(d.region||'—','chip-green')}</td>
+          <td>${chip(d.culture||'—','chip-mint')}</td>
+          <td>${d.sol||'—'}</td>
+          <td>${d.superficie_ha??'—'} ha</td>
+          <td>${d.pluviometrie_mm??'—'} mm</td>
+          <td>${d.engrais_kg??'—'} kg</td>
+          <td>${d.temperature_c??'—'} °C</td>
+          <td>${!d.maladie||d.maladie==='Aucune'?'<span style="color:var(--col-outline)">—</span>':chip(d.maladie,'chip-red')}</td>
+          <td><strong style="color:var(--col-primary)">${d.rendement_tonnes??'—'} t</strong></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+/* ═══════════════════════════════════════════════════
+   STATS DESCRIPTIVES
+   ═══════════════════════════════════════════════════ */
+async function loadStats() {
+  loading(document.getElementById('stats-wrap'));
+  loading(document.getElementById('stats-dist'));
+
+  const [st, di] = await Promise.all([GET('/api/analyse/stats'), GET('/api/analyse/distribution')]);
+
+  const swrap = document.getElementById('stats-wrap');
+  if (!st.success || !st.count) {
+    swrap.innerHTML = empty('Aucune donnée. Commencez par saisir des récoltes.');
+  } else {
+    const fields = Object.values(st.stats);
+    swrap.innerHTML = `
+      <table class="stab">
+        <thead><tr>
+          <th>Variable</th><th>Min</th><th>Max</th>
+          <th>Moyenne</th><th>Médiane</th><th>Écart-type</th><th>Total</th>
+        </tr></thead>
+        <tbody>${fields.map(s=>`
+          <tr>
+            <td>${s.label}</td>
+            <td>${s.min}</td><td>${s.max}</td>
+            <td class="acc">${s.moyenne}</td>
+            <td>${s.mediane}</td><td>${s.ecart_type}</td><td>${s.total}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  if (di.success) {
+    const items = Object.entries(di.data.tranches_rendement).map(([k,v])=>({k,v}));
+    renderBarChart(document.getElementById('stats-dist'), items, 'k', 'v', true);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   CORRÉLATIONS
+   ═══════════════════════════════════════════════════ */
+async function loadCorr() {
+  loading(document.getElementById('corr-wrap'));
+  const res = await GET('/api/analyse/correlation');
+  const el = document.getElementById('corr-wrap');
+
+  if (!res.success) { el.innerHTML = empty('Erreur : ' + res.error); return; }
+  if (!res.correlations || !Object.keys(res.correlations).length) {
+    el.innerHTML = empty('Minimum 2 enregistrements nécessaires pour calculer les corrélations.');
+    return;
+  }
+
+  el.innerHTML = `<p style="font-size:12px;color:var(--col-on-surf-var);margin-bottom:18px">Basé sur <strong>${res.n}</strong> enregistrement(s)</p>` +
+    Object.values(res.correlations).map(c => {
+      const v = c.valeur, abs = Math.abs(v), pos = v >= 0;
+      const col = abs >= 0.7 ? (pos?'var(--col-secondary)':'var(--col-error)') : abs >= 0.4 ? 'var(--col-tertiary)' : 'var(--col-outline)';
+      const strength = abs >= 0.7 ? 'Forte' : abs >= 0.4 ? 'Modérée' : 'Faible';
+      const bc = abs >= 0.7 ? (pos?'chip-mint':'chip-red') : abs >= 0.4 ? 'chip-earth' : 'chip-grey';
+      return `<div class="corr-row">
+        <div class="corr-info">
+          <div class="corr-name">${c.label}</div>
+          <div class="corr-desc">${c.description}</div>
+        </div>
+        <div class="corr-track"><div class="corr-fill" style="width:${abs*100}%;background:${col}"></div></div>
+        <div class="corr-val" style="color:${col}">${v>0?'+':''}${v}</div>
+        <span class="chip ${bc} corr-badge">${strength}</span>
+      </div>`;
+    }).join('');
+}
+
+/* ═══════════════════════════════════════════════════
+   PAR CULTURE
+   ═══════════════════════════════════════════════════ */
+async function loadCultures() {
+  loading(document.getElementById('cult-wrap'));
+  loading(document.getElementById('cult-chart'));
+  const res = await GET('/api/analyse/par-culture');
+  const el = document.getElementById('cult-wrap');
+
+  if (!res.success || !res.data?.length) {
+    el.innerHTML = empty('Aucune donnée disponible.');
+    document.getElementById('cult-chart').innerHTML = empty('');
+    return;
+  }
+  el.innerHTML = `
+    <table class="stab">
+      <thead><tr><th>Culture</th><th>N</th><th>Rend. min</th><th>Rend. moyen</th><th>Rend. max</th><th>Total (t)</th><th>Superficie tot.</th></tr></thead>
+      <tbody>${res.data.map(c=>`
+        <tr>
+          <td>${chip(c.culture,'chip-mint')}</td>
+          <td>${c.nombre}</td>
+          <td>${c.rendement_min} t</td>
+          <td class="acc">${c.rendement_moyen} t</td>
+          <td>${c.rendement_max} t</td>
+          <td>${c.rendement_total} t</td>
+          <td>${c.superficie_totale} ha</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  renderBarChart(document.getElementById('cult-chart'), res.data, 'culture', 'rendement_moyen');
+}
+
+/* ═══════════════════════════════════════════════════
+   PAR RÉGION
+   ═══════════════════════════════════════════════════ */
+async function loadRegions() {
+  loading(document.getElementById('reg-wrap'));
+  loading(document.getElementById('reg-chart'));
+  const res = await GET('/api/analyse/par-region');
+  const el = document.getElementById('reg-wrap');
+
+  if (!res.success || !res.data?.length) {
+    el.innerHTML = empty('Aucune donnée disponible.');
+    document.getElementById('reg-chart').innerHTML = empty('');
+    return;
+  }
+  el.innerHTML = `
+    <table class="stab">
+      <thead><tr><th>Région</th><th>N</th><th>Rend. moyen</th><th>Total (t)</th><th>Cultures</th></tr></thead>
+      <tbody>${res.data.map(r=>`
+        <tr>
+          <td>${chip(r.region,'chip-green')}</td>
+          <td>${r.nombre}</td>
+          <td class="acc">${r.rendement_moyen} t</td>
+          <td>${r.rendement_total} t</td>
+          <td style="font-size:11px;color:var(--col-on-surf-var)">${r.cultures.join(', ')||'—'}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  renderBarChart(document.getElementById('reg-chart'), res.data, 'region', 'rendement_moyen');
+}
+
+/* ── Init ── */
+loadDashboard();
+</script>
+
+</body>
+</html>
