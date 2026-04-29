@@ -4,6 +4,9 @@ from pymongo import MongoClient
 import os
 from dotenv import load_dotenv
 import statistics
+import threading
+import time
+import urllib.request
 
 load_dotenv()
 
@@ -320,6 +323,25 @@ def analyse_correlation():
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
 
+# ==========================================
+# SYSTÈME D'AUTO-PING INTERNE (Anti-Veille)
+# ==========================================
+def keep_awake():
+    # REMPLACE CECI PAR TON VRAI LIEN RENDER UNE FOIS DÉPLOYÉ
+    url = "https://ton-app-agritech.onrender.com" 
+    
+    while True:
+        time.sleep(840)  # Fait une pause de 840 secondes (14 minutes)
+        try:
+            urllib.request.urlopen(url)
+            print("⏰ [Auto-Ping] L'application s'est réveillée toute seule !")
+        except Exception as e:
+            print(f"❌ [Auto-Ping] Échec : {e}")
+
+# Lancement du processus en arrière-plan (Daemon) pour ne pas bloquer Flask
+ping_thread = threading.Thread(target=keep_awake, daemon=True)
+ping_thread.start()
+# ==========================================
 
 if __name__ == '__main__':
     app.run(debug=True)
