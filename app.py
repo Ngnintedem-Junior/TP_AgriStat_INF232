@@ -328,7 +328,7 @@ def analyse_correlation():
 # ==========================================
 def keep_awake():
     # REMPLACE CECI PAR TON VRAI LIEN RENDER UNE FOIS DÉPLOYÉ
-    url = "https://ton-app-agritech.onrender.com" 
+    url = "https://ngnintedemnguimtsoproelparfait24h2418.onrender.com" 
     
     while True:
         time.sleep(840)  # Fait une pause de 840 secondes (14 minutes)
